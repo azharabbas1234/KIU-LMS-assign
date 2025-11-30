@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Request Details #{{ req.id }}</h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+        <div>
+            <div class="form-group">
+                <label class="form-label">Student ID</label>
+                <div class="form-control" style="background-color: #f8fafc;">{{ req.student_id }}</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Subject</label>
+                <div class="form-control" style="background-color: #f8fafc;">{{ req.subject }}</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Type</label>
+                <div class="form-control" style="background-color: #f8fafc;">{{ req.type }}</div>
+            </div>
+        </div>
+
+        <div>
+            <div class="form-group">
+                <label class="form-label">Status</label>
+                <div>
+                    <span class="badge 
+                        {% if 'approved' in req.status %}badge-approved
+                        {% elif 'rejected' in req.status %}badge-rejected
+                        {% else %}badge-pending{% endif %}" style="font-size: 1rem; padding: 0.5rem 1rem;">
+                        {{ req.status }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Created At</label>
+                <div class="form-control" style="background-color: #f8fafc;">{{ req.created_at }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group" style="margin-top: 1rem;">
+        <label class="form-label">Reason</label>
+        <div class="form-control" style="background-color: #f8fafc; min-height: 100px;">{{ req.reason }}</div>
+    </div>
+
+    {% if req.teacher_comment %}
+    <div class="form-group" style="margin-top: 1rem;">
+        <label class="form-label">Teacher Comment</label>
+        <div class="form-control" style="background-color: #f0fdf4; border-color: #bbf7d0;">{{ req.teacher_comment }}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if req.hod_comment %}
+    <div class="form-group" style="margin-top: 1rem;">
+        <label class="form-label">HOD Comment</label>
+        <div class="form-control" style="background-color: #fff7ed; border-color: #fed7aa;">{{ req.hod_comment }}</div>
+    </div>
+    {% endif %}
+
+    {% if req.evidence %}
+    <div class="form-group">
+        <label class="form-label">Evidence</label>
+        {% if 'static/uploads' in req.evidence %}
+        <a href="{{ url_for('static', filename=req.evidence.replace('static/', '')) }}" target="_blank"
+            style="color: var(--primary-color);">View Document</a>
+        {% else %}
+        <a href="{{ req.evidence }}" target="_blank" style="color: var(--primary-color);">{{ req.evidence }}</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <div style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+        <h3 style="font-size: 1rem; margin-bottom: 1rem;">LMS Flags</h3>
+        <div style="display: flex; gap: 2rem;">
+            <div>
+                <span style="font-weight: 600;">Makeup Allowed:</span>
+                {{ "Yes" if req.makeup_allowed else "No" }}
+            </div>
+            <div>
+                <span style="font-weight: 600;">Late Submission:</span>
+                {{ "Yes" if req.late_submission_allowed else "No" }}
+            </div>
+            <div>
+                <span style="font-weight: 600;">Leave Approved:</span>
+                {{ "Yes" if req.leave_approved else "No" }}
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 2rem;">
+        <a href="javascript:history.back()" class="btn" style="border: 1px solid var(--border-color);">Back</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Submit New Request</h2>
+    </div>
+    <form method="POST" action="{{ url_for('student_create') }}" enctype="multipart/form-data"
+        onsubmit="return validateFile()">
+        <!-- Hardcoded Student ID for demo as per app logic which takes it from form -->
+        <input type="hidden" name="student_id" value="1">
+
+        <div class="form-group">
+            <label class="form-label">Select Teacher</label>
+            <select name="teacher_id" class="form-control" required>
+                {% for teacher in teachers %}
+                <option value="{{ teacher.id }}">{{ teacher.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Select HOD</label>
+            <select name="hod_id" class="form-control" required>
+                {% for hod in hods %}
+                <option value="{{ hod.id }}">{{ hod.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input type="text" name="subject" class="form-control" placeholder="e.g., Sick Leave" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Request Type</label>
+            <select name="type" class="form-control" required>
+                <option value="leave">Leave</option>
+                <option value="assignment">Assignment Extension</option>
+                <option value="oht">OHT Makeup</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Reason</label>
+            <textarea name="reason" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Evidence (PDF/DOC, max 300KB)</label>
+            <input type="file" name="evidence" id="evidenceFile" class="form-control" accept=".pdf,.doc,.docx">
+        </div>
+
+        <script>
+            function validateFile() {
+                const fileInput = document.getElementById('evidenceFile');
+                const file = fileInput.files[0];
+                if (file) {
+                    if (file.size > 300 * 1024) {
+                        alert("File size must be less than 300KB.");
+                        return false;
+                    }
+                }
+                return true;
+            }
+        </script>
+
+        <button type="submit" class="btn btn-primary">Submit Request</button>
+        <a href="{{ url_for('student_list', student_id=1) }}" class="btn"
+            style="margin-left: 1rem; color: var(--primary-color);">View My Requests</a>
+    </form>
+</div>
+{% endblock %}

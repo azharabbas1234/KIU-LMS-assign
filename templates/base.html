@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Leave Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-left">
+            <img src="https://via.placeholder.com/50" alt="Logo" class="logo-img"> <!-- Placeholder for logo -->
+            <a href="#" class="download-btn">Download APP</a>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="#">Tutorials</a></li>
+                <li><a href="#">Policies</a></li>
+                <li><a href="#">FAQs</a></li>
+                <li><a href="#">Online Challan</a></li>
+                <li><a href="#">Digital Library</a></li>
+                <li><a href="#">Colleges</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Flash Messages -->
+    <div class="container" style="margin-bottom: 0; padding-bottom: 0;">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}"
+                style="background: #fff; padding: 1rem; margin-bottom: 1rem; border-radius: 4px; border-left: 4px solid var(--primary-blue);">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer">
+        <p>&copy; 2023 LMS Portal. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

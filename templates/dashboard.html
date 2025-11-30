@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1 class="hero-title">Learning Management System</h1>
+
+    <div class="card-grid">
+        <!-- Faculty Login -->
+        <div class="action-card" style="cursor: default;">
+            <div class="card-icon">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="card-text">Faculty Login</div>
+            <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; width: 100%;">
+                <a href="{{ url_for('teacher_dashboard', teacher_id=2) }}" class="btn btn-sm"
+                    style="background: rgba(255,255,255,0.2); color: white; border: none;">Sir Zahidullah</a>
+                <a href="{{ url_for('teacher_dashboard', teacher_id=3) }}" class="btn btn-sm"
+                    style="background: rgba(255,255,255,0.2); color: white; border: none;">Dr. Gull Sahar</a>
+                <a href="{{ url_for('teacher_dashboard', teacher_id=4) }}" class="btn btn-sm"
+                    style="background: rgba(255,255,255,0.2); color: white; border: none;">Dr. Sabit Rahim</a>
+            </div>
+        </div>
+
+        <!-- Student Login -->
+        <a href="{{ url_for('student_create') }}" class="action-card">
+            <div class="card-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="card-text">Student Login</div>
+        </a>
+
+        <!-- Print Admit Card -->
+        <a href="#" class="action-card" onclick="alert('Feature coming soon!')">
+            <div class="card-icon">
+                <i class="fas fa-id-card"></i>
+            </div>
+            <div class="card-text">Print Admit Card</div>
+        </a>
+
+        <!-- Old Alumni Record Update -->
+        <a href="#" class="action-card" onclick="alert('Feature coming soon!')">
+            <div class="card-icon">
+                <i class="fas fa-user-clock"></i>
+            </div>
+            <div class="card-text">Old Alumni Record Update</div>
+        </a>
+
+        <!-- Generate Fee Challan -->
+        <a href="#" class="action-card" onclick="alert('Feature coming soon!')">
+            <div class="card-icon">
+                <i class="fas fa-file-invoice-dollar"></i>
+            </div>
+            <div class="card-text">Generate Fee Challan</div>
+        </a>
+
+        <!-- Fee Clearance Form -->
+        <a href="#" class="action-card" onclick="alert('Feature coming soon!')">
+            <div class="card-icon">
+                <i class="fas fa-clipboard-check"></i>
+            </div>
+            <div class="card-text">Fee Clearance Form</div>
+        </a>
+    </div>
+</section>
+
+<!-- HOD Link (Hidden/Extra for demo access since not in main grid of image) -->
+<div style="text-align: center; padding: 1rem; background: #f1f5f9;">
+    <a href="{{ url_for('hod_dashboard', hod_id=5) }}"
+        style="color: #64748b; text-decoration: none; font-size: 0.8rem;">HOD Login (Dr. Gull Jabeen)</a>
+</div>
+{% endblock %}
